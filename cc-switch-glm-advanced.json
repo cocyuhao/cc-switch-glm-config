@@ -1,0 +1,216 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "projectName": "cc-switch-glm-configuration",
+    "description": "完整的GLM模型配置方案，支持在Claude Code中使用智谱清言模型",
+    "createdAt": "2026-03-20",
+    "updatedAt": "2026-03-20",
+    "author": "User Configuration",
+    "compatibility": {
+      "ccSwitch": ">=3.0.0",
+      "claudeCode": ">=1.0.0",
+      "os": ["Windows", "macOS", "Linux"]
+    }
+  },
+  "providers": {
+    "glm": {
+      "primaryEndpoint": {
+        "name": "Zhipu Direct API",
+        "type": "openai-compatible",
+        "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+        "protocol": "OpenAI API v1",
+        "description": "直接连接到智谱清言API"
+      },
+      "fallbackEndpoint": {
+        "name": "NewAPI Gateway",
+        "type": "openai-compatible",
+        "baseUrl": "https://api.newapi.pro/v1",
+        "protocol": "OpenAI API v1",
+        "description": "通过NewAPI网关中转（推荐用于中国大陆）"
+      }
+    }
+  },
+  "models": {
+    "glm-4-plus": {
+      "displayName": "GLM-4 Plus (最强)",
+      "provider": "Zhipu",
+      "context": 128000,
+      "trainingData": "2024-12",
+      "capabilities": ["chat", "reasoning", "code-generation", "analysis"],
+      "costPer1kTokens": {
+        "input": 0.04,
+        "output": 0.1
+      },
+      "recommendedFor": ["complex-coding", "deep-analysis", "architecture-design"]
+    },
+    "glm-4": {
+      "displayName": "GLM-4 (标准)",
+      "provider": "Zhipu",
+      "context": 128000,
+      "trainingData": "2024-09",
+      "capabilities": ["chat", "code-generation", "analysis"],
+      "costPer1kTokens": {
+        "input": 0.01,
+        "output": 0.03
+      },
+      "recommendedFor": ["general-coding", "debugging", "documentation"]
+    },
+    "glm-4-mini": {
+      "displayName": "GLM-4 Mini (轻量)",
+      "provider": "Zhipu",
+      "context": 128000,
+      "trainingData": "2024-06",
+      "capabilities": ["chat", "code-generation"],
+      "costPer1kTokens": {
+        "input": 0.0005,
+        "output": 0.0015
+      },
+      "recommendedFor": ["quick-response", "simple-tasks", "prototyping"]
+    }
+  },
+  "switchStrategies": [
+    {
+      "id": "cost-optimized",
+      "name": "成本优化策略",
+      "description": "优先使用低成本模型，复杂任务降级到高级模型",
+      "rules": [
+        {
+          "complexity": "low",
+          "model": "glm-4-mini",
+          "reason": "简单任务使用轻量模型节省成本"
+        },
+        {
+          "complexity": "medium",
+          "model": "glm-4",
+          "reason": "中等复杂度使用标准模型"
+        },
+        {
+          "complexity": "high",
+          "model": "glm-4-plus",
+          "reason": "复杂任务使用最强模型"
+        }
+      ]
+    },
+    {
+      "id": "performance-optimized",
+      "name": "性能优先策略",
+      "description": "始终使用最强模型以获得最佳结果",
+      "defaultModel": "glm-4-plus",
+      "fallbackModel": "glm-4"
+    },
+    {
+      "id": "balanced",
+      "name": "均衡策略 (推荐)",
+      "description": "根据上下文智能选择",
+      "defaultModel": "glm-4",
+      "rules": [
+        {
+          "context": "code-review",
+          "model": "glm-4-plus"
+        },
+        {
+          "context": "documentation",
+          "model": "glm-4-mini"
+        },
+        {
+          "context": "debugging",
+          "model": "glm-4"
+        }
+      ]
+    }
+  ],
+  "integrationType": "claude-code",
+  "features": [
+    "Seamless model switching",
+    "Cost tracking and optimization",
+    "Fallback endpoint support",
+    "Multi-language support",
+    "API key rotation",
+    "Request logging",
+    "Error recovery"
+  ],
+  "setupSteps": [
+    {
+      "step": 1,
+      "title": "获取API密钥",
+      "instructions": [
+        "访问 https://open.bigmodel.cn",
+        "注册/登录账户",
+        "进入API密钥管理页面",
+        "创建新的API密钥",
+        "复制密钥到 .env 文件"
+      ]
+    },
+    {
+      "step": 2,
+      "title": "配置环境",
+      "instructions": [
+        "复制 .env.example 为 .env",
+        "填入 GLM_API_KEY",
+        "选择优先的 API 端点",
+        "运行验证脚本"
+      ]
+    },
+    {
+      "step": 3,
+      "title": "导入到cc-switch",
+      "instructions": [
+        "打开cc-switch应用",
+        "进入设置-Providers",
+        "导入 cc-switch-config.json",
+        "选择 GLM (via NewAPI) 配置"
+      ]
+    },
+    {
+      "step": 4,
+      "title": "配置Claude Code",
+      "instructions": [
+        "在cc-switch中选择Claude应用",
+        "设置Provider为 GLM",
+        "启用应用集成",
+        "测试连接"
+      ]
+    }
+  ],
+  "troubleshooting": {
+    "invalid_api_key": {
+      "error": "Invalid API Key",
+      "solutions": [
+        "检查API密钥是否正确复制（无多余空格）",
+        "验证API密钥是否已在官网激活",
+        "确认API额度未用尽",
+        "重新生成新的API密钥"
+      ]
+    },
+    "connection_timeout": {
+      "error": "Connection timeout",
+      "solutions": [
+        "检查网络连接是否正常",
+        "尝试使用VPN",
+        "切换到直接API端点 (https://open.bigmodel.cn/api/paas/v4)",
+        "检查防火墙设置"
+      ]
+    },
+    "rate_limit": {
+      "error": "Rate limit exceeded",
+      "solutions": [
+        "等待一段时间后重试",
+        "升级到付费计划",
+        "使用NewAPI的负载均衡功能",
+        "分散请求时间"
+      ]
+    }
+  },
+  "performanceMetrics": {
+    "responseTime": {
+      "glm-4-plus": "2-5s",
+      "glm-4": "1-3s",
+      "glm-4-mini": "0.5-2s"
+    },
+    "tokenLimit": {
+      "input": 128000,
+      "output": 8000
+    },
+    "maxConcurrentRequests": 100
+  }
+}

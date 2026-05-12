@@ -1,0 +1,7 @@
+{
+    "chat.useAgentsMdFile":  true,
+    "chat.useClaudeMdFile":  true,
+    "chat.includeApplyingInstructions":  true,
+    "chat.useCustomizationsInParentRepositories":  true,
+    "chat.useNestedAgentsMdFiles":  true
+}

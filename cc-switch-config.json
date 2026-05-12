@@ -1,0 +1,61 @@
+{
+  "providers": [
+    {
+      "id": "glm-newapi",
+      "name": "GLM (via NewAPI)",
+      "type": "newapi",
+      "baseUrl": "https://api.newapi.pro/v1",
+      "apiKey": "${GLM_API_KEY}",
+      "models": {
+        "claude": {
+          "model": "glm-4-plus",
+          "haikuModel": "glm-4-mini",
+          "sonnetModel": "glm-4-plus",
+          "opusModel": "glm-4"
+        },
+        "codex": {
+          "model": "glm-4-plus",
+          "reasoningEffort": "high"
+        }
+      },
+      "apps": {
+        "claude": true,
+        "codex": true,
+        "gemini": false
+      },
+      "description": "智谱清言GLM模型 - 通过NewAPI网关"
+    },
+    {
+      "id": "glm-direct",
+      "name": "GLM (Direct API)",
+      "type": "custom_gateway",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "apiKey": "${GLM_API_KEY}",
+      "models": {
+        "claude": {
+          "model": "glm-4-plus",
+          "haikuModel": "glm-4-mini",
+          "sonnetModel": "glm-4-plus",
+          "opusModel": "glm-4"
+        },
+        "codex": {
+          "model": "glm-4-plus",
+          "reasoningEffort": "high"
+        }
+      },
+      "apps": {
+        "claude": true,
+        "codex": true,
+        "gemini": false
+      },
+      "description": "智谱清言GLM模型 - 直接API"
+    }
+  ],
+  "switchRules": [
+    {
+      "from": "claude",
+      "to": "glm-newapi",
+      "description": "使用GLM替代Claude进行代码编写"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "cc-switch-glm-config",
+  "version": "1.0.0",
+  "description": "GLM Model Configuration for cc-switch with Claude Code support",
+  "author": "User",
+  "license": "MIT",
+  "keywords": ["cc-switch", "glm", "claude", "ai", "coding"],
+  "scripts": {
+    "validate": "node validate-config.js",
+    "validate:win": "call validate-config.bat"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/cc-switch-glm.git"
+  }
+}
